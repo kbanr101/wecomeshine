@@ -1,16 +1,74 @@
+
 ---
+import '../styles/global.css';
 ---
 
+<!doctype html>
 <html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="WeComeShine provides residential, commercial and janitorial cleaning services across the Greater Portland area." />
+    <title>WeComeShine | Cleaning Services in Portland, Oregon</title>
+  </head>
+
+  <body class="bg-white text-slate-900">
+
+    <header class="border-b border-slate-200">
+      <div class="max-w-7xl mx-auto px-6 py-6 flex justify-between items-center">
+        <a href="/" class="text-2xl font-bold text-[#103c53]">
+          WeCome<span class="text-[#10a88a]">Shine</span>
+        </a>
+        <a href="#services" class="font-medium">Our Services</a>
+      </div>
+    </header>
+
+    <main>
+      <section class="bg-[#103c53] text-white py-28 px-6">
+        <div class="max-w-7xl mx-auto">
+          <p class="text-emerald-300 font-semibold mb-5">
+            GREATER PORTLAND CLEANING SERVICES
+          </p>
+
+          <h1 class="text-5xl md:text-7xl font-bold max-w-4xl">
+            Clean Spaces.<br />Better Living.
+          </h1>
+
+          <p class="mt-6 text-xl text-slate-200 max-w-2xl">
+            Professional residential, commercial and janitorial
+            cleaning solutions for homes and businesses.
+          </p>
+
+          <a href="#services"
+             class="inline-block mt-8 bg-[#10a88a] px-8 py-4 rounded-lg font-semibold">
+            Explore Our Services
+          </a>
+        </div>
+      </section>
+
+      <section id="services" class="max-w-7xl mx-auto px-6 py-20">
+        <h2 class="text-4xl font-bold mb-10">
+          Cleaning Solutions for Every Space
+        </h2>
+
+        <div class="grid md:grid-cols-3 gap-6">
+          {[
+            ['Residential Cleaning', 'Regular housekeeping, deep cleaning and move-in or move-out cleaning.'],
+            ['Commercial Cleaning', 'Professional cleaning solutions for offices, retail stores and businesses.'],
+            ['Janitorial Services', 'Recurring facility cleaning for commercial properties and warehouses.']
+          ].map(([title, description]) => (
+            <article class="bg-slate-50 border border-slate-200 rounded-xl p-8">
+              <h3 class="text-2xl font-bold mb-4">{title}</h3>
+              <p class="text-slate-600">{description}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+    </main>
+
+    <footer class="bg-[#103c53] text-white py-10 px-6 text-center">
+      <p>© {new Date().getFullYear()} WeComeShine. All rights reserved.</p>
+    </footer>
+
+  </body>
 </html>
